@@ -19,8 +19,8 @@ nlp = spacy.load("en_core_web_sm", disable=["parser", "ner"])
 STOPWORDS = set(stopwords.words("english"))
 STOPWORDS |= {"period", "periods", "like", "just", "get", "really",
               "know", "feel", "thing", "also", "would", "im",
-              "day", "time", "take", "one", "year", "want", "woman",
-              "try", "good", "week", "month"}   # domain filler, tune as you go
+              "day", "time", "take", "one", "menstrual", "woman",
+              "try", "girl", "girls"}   # domain filler, tune as you go
 
 
 def light_clean(text):
