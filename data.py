@@ -4,7 +4,6 @@ import html
 import pandas as pd
 import contractions
 import spacy
-from nltk.corpus import stopwords
 
 CACHE = "cache"
 
@@ -15,6 +14,11 @@ NON_LETTER_RE = re.compile(r"[^a-z\s]")
 ZWSP = chr(0x200B)   # Reddit's invisible spacer
 
 nlp = spacy.load("en_core_web_sm", disable=["parser", "ner"])
+
+import nltk
+nltk.download("stopwords", quiet=True)
+
+STOPWORDS = set(stopwords.words("english"))
 
 STOPWORDS = set(stopwords.words("english"))
 STOPWORDS |= {"period", "periods", "like", "just", "get", "really",
